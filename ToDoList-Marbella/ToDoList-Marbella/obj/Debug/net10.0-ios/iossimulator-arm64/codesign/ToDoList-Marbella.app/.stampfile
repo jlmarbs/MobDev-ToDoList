@@ -1,0 +1,1 @@
+-v --force --timestamp=none --sign - --entitlements /Users/labuser/Desktop/ToDoList-Marbella/ToDoList-Marbella/obj/Debug/net10.0-ios/iossimulator-arm64/Entitlements.xcent /Users/labuser/Desktop/ToDoList-Marbella/ToDoList-Marbella/bin/Debug/net10.0-ios/iossimulator-arm64/ToDoList-Marbella.app

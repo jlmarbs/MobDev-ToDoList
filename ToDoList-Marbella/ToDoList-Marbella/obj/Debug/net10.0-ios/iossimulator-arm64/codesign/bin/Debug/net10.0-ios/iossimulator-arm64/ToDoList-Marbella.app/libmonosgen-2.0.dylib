@@ -1,0 +1,1 @@
+-v --force --timestamp=none --sign - /Users/labuser/Desktop/ToDoList-Marbella/ToDoList-Marbella/bin/Debug/net10.0-ios/iossimulator-arm64/ToDoList-Marbella.app/libmonosgen-2.0.dylib

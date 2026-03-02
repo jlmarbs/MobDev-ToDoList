@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ToDoList-Marbella", "ToDoList-Marbella\ToDoList-Marbella.csproj", "{E25C15FF-B218-4360-85DD-495AF317465A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E25C15FF-B218-4360-85DD-495AF317465A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E25C15FF-B218-4360-85DD-495AF317465A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E25C15FF-B218-4360-85DD-495AF317465A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E25C15FF-B218-4360-85DD-495AF317465A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

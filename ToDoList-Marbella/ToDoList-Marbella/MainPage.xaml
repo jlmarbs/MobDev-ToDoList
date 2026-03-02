@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ToDoList_Marbella.MainPage"
+             Title="My To-Do List"
+             BackgroundColor="#F0F4F8">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Input Panel -->
+        <Frame Grid.Row="0" Margin="12,12,12,6" Padding="16" CornerRadius="16"
+               BackgroundColor="White" HasShadow="True">
+            <VerticalStackLayout Spacing="10">
+
+                <Label Text="📝 New Task" FontSize="18" FontAttributes="Bold" TextColor="#2D3748"/>
+
+                <Frame Padding="4,0" CornerRadius="10" BackgroundColor="#F7FAFC"
+                       BorderColor="#CBD5E0" HasShadow="False">
+                    <Entry x:Name="titleEntry"
+                           Placeholder="Task title..."
+                           PlaceholderColor="#A0AEC0"
+                           TextColor="#2D3748"
+                           FontSize="15"
+                           Keyboard="Text"
+                           ReturnType="Next"
+                           MaxLength="50"
+                           Margin="4,0"/>
+                </Frame>
+
+                <Frame Padding="4,0" CornerRadius="10" BackgroundColor="#F7FAFC"
+                       BorderColor="#CBD5E0" HasShadow="False">
+                    <Editor x:Name="detailsEditor"
+                            Placeholder="Task details..."
+                            PlaceholderColor="#A0AEC0"
+                            TextColor="#2D3748"
+                            FontSize="14"
+                            MaxLength="240"
+                            Keyboard="Text"
+                            HeightRequest="80"
+                            Margin="4,0"/>
+                </Frame>
+
+                <!-- Buttons Row -->
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                    <Button x:Name="addBtn"
+                            Grid.Column="0"
+                            IsVisible="True"
+                            Text="➕ Add"
+                            TextColor="White"
+                            BackgroundColor="#4299E1"
+                            CornerRadius="10"
+                            FontAttributes="Bold"
+                            Clicked="AddToDoItem"/>
+
+                    <Button x:Name="editBtn"
+                            Grid.Column="1"
+                            IsVisible="False"
+                            Text="✏️ Save"
+                            TextColor="White"
+                            BackgroundColor="#48BB78"
+                            CornerRadius="10"
+                            FontAttributes="Bold"
+                            Clicked="EditToDoItem"/>
+
+                    <Button x:Name="cancelBtn"
+                            Grid.Column="2"
+                            IsVisible="False"
+                            Text="✖ Cancel"
+                            TextColor="White"
+                            BackgroundColor="#FC8181"
+                            CornerRadius="10"
+                            FontAttributes="Bold"
+                            Clicked="CancelEdit"/>
+                </Grid>
+
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Empty State (shown when list is empty) -->
+        <VerticalStackLayout x:Name="emptyState"
+                             Grid.Row="1"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             Spacing="8"
+                             IsVisible="True">
+            <Label Text="📋" FontSize="48" HorizontalOptions="Center"/>
+            <Label Text="No tasks yet!" FontSize="18" FontAttributes="Bold"
+                   TextColor="#A0AEC0" HorizontalOptions="Center"/>
+            <Label Text="Add a task above to get started." FontSize="14"
+                   TextColor="#CBD5E0" HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+
+        <!-- ListView (hidden when list is empty) -->
+        <ListView x:Name="todoLV"
+                  Grid.Row="1"
+                  HorizontalOptions="Fill"
+                  VerticalOptions="FillAndExpand"
+                  HasUnevenRows="False"
+                  RowHeight="80"
+                  SeparatorVisibility="None"
+                  BackgroundColor="Transparent"
+                  Margin="12,0,12,12"
+                  IsVisible="False"
+                  ItemSelected="TodoLV_OnItemSelected"
+                  ItemTapped="todoLV_ItemTapped">
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <Frame Margin="0,4" Padding="14,10" CornerRadius="14"
+                               BackgroundColor="White" HasShadow="True">
+                            <Grid VerticalOptions="Center" HorizontalOptions="Fill">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="44"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Text Content -->
+                                <VerticalStackLayout Grid.Column="0" VerticalOptions="Center" Spacing="2">
+                                    <Label LineBreakMode="TailTruncation"
+                                           FontSize="15"
+                                           FontAttributes="Bold"
+                                           TextColor="#2D3748"
+                                           Text="{Binding title}"
+                                           VerticalOptions="Center"/>
+                                    <Label LineBreakMode="TailTruncation"
+                                           FontSize="13"
+                                           TextColor="#718096"
+                                           Text="{Binding detail}"
+                                           VerticalOptions="Center"/>
+                                </VerticalStackLayout>
+
+                                <!-- Delete Button -->
+                                <Button Grid.Column="1"
+                                        Text="🗑"
+                                        FontSize="18"
+                                        BackgroundColor="Transparent"
+                                        TextColor="#FC8181"
+                                        ClassId="{Binding id}"
+                                        VerticalOptions="Center"
+                                        HorizontalOptions="Center"
+                                        Padding="0"
+                                        Clicked="DeleteToDoItem"/>
+                            </Grid>
+                        </Frame>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+
+        </ListView>
+
+    </Grid>
+</ContentPage>
